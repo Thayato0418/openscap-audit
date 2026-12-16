@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3680" height="2440" viewBox="0 0 1840 1220">
+<title>OpenSCAP 監査システム構成図</title>
+<desc>2台のRHEL 9.9が配布サーバーからポリシーを取得して検査。署名した暗号文を中継し中央DBで復号・保存。管理MacのOpenSCAP ViewerからHTTPSでログインし、権限に応じた監査情報を取得する。</desc>
+<rect x="0" y="0" width="1840" height="1220" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="48" y="33" width="58" height="58" rx="13" fill="#00776D" stroke="none" stroke-width="2"/>
+<path d="M77 42l16 6v13q0 12 -16 21q-16 -9 -16 -21v-13Z M68 61l6 6 12 -12" stroke="#FFFFFF" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="128" y="77" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="42" fill="#112B44">OpenSCAP  監査システム構成図</text>
+<text x="1790" y="53" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="end" font-size="23" fill="#112B44">RHEL 9</text>
+<text x="1790" y="85" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="end" font-size="19" fill="#50667B">構成例  ／  時刻は日本時間</text>
+<rect x="40" y="122" width="1760" height="680" rx="22" fill="#F3F7FA" stroke="#CEDBE4" stroke-width="2"/>
+<rect x="40" y="122" width="1760" height="78" rx="20" fill="#112B44" stroke="none" stroke-width="2"/>
+<rect x="40" y="164" width="1760" height="36" rx="0" fill="#112B44" stroke="none" stroke-width="2"/>
+<text x="74" y="171" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="26" fill="#FFFFFF">RHEL 9.9  仮想マシン × 4</text>
+<text x="502" y="171" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" font-size="24" fill="#D1E1EF">ens160    /    192.0.2.0/24    /    lab.test</text>
+<text x="1762" y="171" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="end" font-size="23" fill="#FFFFFF">収集用 HTTPS  ·  相互TLS認証  /  TCP 8443</text>
+<text x="74" y="248" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="25" fill="#112B44">検査対象</text>
+<text x="516" y="248" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="end" font-size="20" fill="#50667B">cron  /  毎日</text>
+<rect x="74" y="269" width="442" height="143" rx="14" fill="#FFFFFF" stroke="#CEDBE4" stroke-width="2"/>
+<rect x="97" y="289" width="58" height="58" rx="13" fill="#EAF2FE" stroke="none" stroke-width="2"/>
+<rect x="109" y="303" width="34" height="12" rx="3" fill="none" stroke="#1557B2" stroke-width="2.5"/>
+<path d="M115 309h1m7 0h13" stroke="#1557B2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="109" y="321" width="34" height="12" rx="3" fill="none" stroke="#1557B2" stroke-width="2.5"/>
+<path d="M115 327h1m7 0h13" stroke="#1557B2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="173" y="312" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="29" fill="#112B44">scap-target01</text>
+<text x="173" y="345" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" font-size="23" fill="#50667B">192.0.2.131</text>
+<text x="97" y="387" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="21" fill="#203C54">OpenSCAP 検査</text>
+<rect x="359" y="358" width="132" height="40" rx="8" fill="#EAF2FE" stroke="none" stroke-width="2"/>
+<text x="425" y="386" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" font-size="24" fill="#1557B2">02:10</text>
+<text x="640" y="299" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#00776D">curl GET の応答</text>
+<path d="M751 314L540.0 314.0" stroke="#00776D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path d="M530 314l15.0 8.0l-0.0 -16.0Z" stroke="#00776D" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#00776D" stroke-dasharray="none"/>
+<text x="640" y="342" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="middle" font-size="18" fill="#00776D">ポリシー XML</text>
+<text x="640" y="379" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="middle" font-size="20" fill="#1557B2">暗号文を PUT</text>
+<path d="M530 394L741.0 394.0" stroke="#1557B2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path d="M751 394l-15.0 -8.0l-0.0 16.0Z" stroke="#1557B2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#1557B2" stroke-dasharray="none"/>
+<rect x="74" y="432" width="442" height="143" rx="14" fill="#FFFFFF" stroke="#CEDBE4" stroke-width="2"/>
+<rect x="97" y="452" width="58" height="58" rx="13" fill="#EAF2FE" stroke="none" stroke-width="2"/>
+<rect x="109" y="466" width="34" height="12" rx="3" fill="none" stroke="#1557B2" stroke-width="2.5"/>
+<path d="M115 472h1m7 0h13" stroke="#1557B2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="109" y="484" width="34" height="12" rx="3" fill="none" stroke="#1557B2" stroke-width="2.5"/>
+<path d="M115 490h1m7 0h13" stroke="#1557B2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="173" y="475" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="29" fill="#112B44">scap-target02</text>
+<text x="173" y="508" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" font-size="23" fill="#50667B">192.0.2.132</text>
+<text x="97" y="550" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="21" fill="#203C54">OpenSCAP 検査</text>
+<rect x="359" y="521" width="132" height="40" rx="8" fill="#EAF2FE" stroke="none" stroke-width="2"/>
+<text x="425" y="549" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" font-size="24" fill="#1557B2">02:20</text>
+<text x="640" y="462" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#00776D">curl GET の応答</text>
+<path d="M751 477L540.0 477.0" stroke="#00776D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path d="M530 477l15.0 8.0l-0.0 -16.0Z" stroke="#00776D" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#00776D" stroke-dasharray="none"/>
+<text x="640" y="505" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="middle" font-size="18" fill="#00776D">ポリシー XML</text>
+<text x="640" y="542" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="middle" font-size="20" fill="#1557B2">暗号文を PUT</text>
+<path d="M530 557L741.0 557.0" stroke="#1557B2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path d="M751 557l-15.0 -8.0l-0.0 16.0Z" stroke="#1557B2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#1557B2" stroke-dasharray="none"/>
+<rect x="74" y="597" width="442" height="174" rx="14" fill="#E6EEF8" stroke="none" stroke-width="2"/>
+<text x="96" y="634" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="22" fill="#1557B2">2台共通の処理</text>
+<text x="96" y="670" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="20" fill="#112B44">SHA-256 で照合し、CIS 基準で検査</text>
+<text x="96" y="704" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="19" fill="#112B44">DB公開鍵で暗号化し、端末の秘密鍵で署名</text>
+<text x="96" y="738" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="20" fill="#112B44">未送信の結果は5分ごとに再送</text>
+<text x="765" y="248" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="25" fill="#112B44">ポリシー配布・結果中継</text>
+<rect x="765" y="269" width="414" height="502" rx="14" fill="#FFFFFF" stroke="#CEDBE4" stroke-width="2"/>
+<rect x="789" y="292" width="58" height="58" rx="13" fill="#E5F6F1" stroke="none" stroke-width="2"/>
+<path d="M801 313h33l-8 -8M834 313l-8 8 M835 329h-33l8 8M802 329l8 -8" stroke="#00776D" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="865" y="315" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="29" fill="#112B44">scap-relay</text>
+<text x="865" y="348" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" font-size="23" fill="#50667B">192.0.2.133</text>
+<path d="M789 374L1155 374" stroke="#CEDBE4" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="790" y="417" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="23" fill="#00776D">ポリシー配布</text>
+<text x="790" y="457" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="23" fill="#112B44">CIS RHEL 9 Level 1 Server</text>
+<text x="790" y="495" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">検査対象からの GET に応答</text>
+<path d="M789 533L1155 533" stroke="#CEDBE4" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="790" y="580" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="23" fill="#1557B2">暗号化した結果の中継</text>
+<rect x="792" y="613" width="9" height="9" rx="4" fill="#1557B2" stroke="none" stroke-width="2"/>
+<text x="813" y="626" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">署名付きの暗号文を一時保存</text>
+<rect x="792" y="657" width="9" height="9" rx="4" fill="#1557B2" stroke="none" stroke-width="2"/>
+<text x="813" y="670" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">5分ごとに転送を試行</text>
+<rect x="792" y="701" width="9" height="9" rx="4" fill="#1557B2" stroke="none" stroke-width="2"/>
+<text x="813" y="714" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">DBの保存を確認後に削除</text>
+<text x="1403" y="248" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="25" fill="#112B44">中央DB・監査記録</text>
+<rect x="1403" y="269" width="363" height="502" rx="14" fill="#FFFFFF" stroke="#CEDBE4" stroke-width="2"/>
+<rect x="1426" y="292" width="58" height="58" rx="13" fill="#E7EEF4" stroke="none" stroke-width="2"/>
+<ellipse cx="1455" cy="309" rx="16" ry="6.5" fill="none" stroke="#112B44" stroke-width="2.8"/>
+<path d="M1439 309v23c0 9 32 9 32 0v-23 M1439 320c0 9 32 9 32 0" stroke="#112B44" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="1502" y="315" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="29" fill="#112B44">scap-db</text>
+<text x="1502" y="348" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" font-size="23" fill="#50667B">192.0.2.134</text>
+<path d="M1426 374L1742 374" stroke="#CEDBE4" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="1426" y="417" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="23" fill="#112B44">受信・検証</text>
+<rect x="1428" y="445" width="9" height="9" rx="4" fill="#112B44" stroke="none" stroke-width="2"/>
+<text x="1449" y="458" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">送信元の署名を検証</text>
+<rect x="1428" y="488" width="9" height="9" rx="4" fill="#112B44" stroke="none" stroke-width="2"/>
+<text x="1449" y="501" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">DBの秘密鍵で復号</text>
+<rect x="1428" y="531" width="9" height="9" rx="4" fill="#112B44" stroke="none" stroke-width="2"/>
+<text x="1449" y="544" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">実行IDで重複を防止</text>
+<rect x="1426" y="578" width="317" height="165" rx="12" fill="#EDF3F7" stroke="none" stroke-width="2"/>
+<text x="1447" y="618" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="24" fill="#112B44">SQLite  /  audit.db</text>
+<path d="M1446 637L1723 637" stroke="#CEDBE4" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="1447" y="676" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="21" fill="#112B44">scans</text>
+<text x="1532" y="676" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="20" fill="#203C54">検査記録・XML</text>
+<text x="1447" y="715" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="21" fill="#112B44">rules</text>
+<text x="1532" y="715" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="20" fill="#203C54">ルール別の判定</text>
+<text x="1291" y="461" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" font-size="22" fill="#1557B2">HTTPS PUT</text>
+<path d="M1192 481L1380.0 481.0" stroke="#1557B2" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path d="M1390 481l-15.0 -8.0l-0.0 16.0Z" stroke="#1557B2" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#1557B2" stroke-dasharray="none"/>
+<text x="1291" y="518" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="middle" font-size="20" fill="#1557B2">暗号文を転送</text>
+<text x="1291" y="557" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="middle" font-size="18" fill="#50667B">中継側で復号しない</text>
+<path d="M112 944L112.0 819.0" stroke="#50667B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="8 8"/>
+<path d="M112 809l-8.0 15.0l16.0 0.0Z" stroke="#50667B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#50667B" stroke-dasharray="none"/>
+<text x="139" y="859" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="22" fill="#112B44">4台の管理・ファイル配布</text>
+<text x="139" y="898" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#50667B">SSH / SCP   ·   TCP 22</text>
+<text x="615" y="859" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="22" fill="#112B44">ログイン後にトークンを発行</text>
+<text x="615" y="898" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="20" fill="#50667B">監査DBへのアクセスは読み取り専用</text>
+<path d="M1435 944L1435.0 820.0" stroke="#6744AA" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path d="M1435 810l-8.0 15.0l16.0 0.0Z" stroke="#6744AA" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#6744AA" stroke-dasharray="none"/>
+<path d="M1733 810L1733.0 934.0" stroke="#6744AA" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<path d="M1733 944l8.0 -15.0l-16.0 0.0Z" stroke="#6744AA" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#6744AA" stroke-dasharray="none"/>
+<text x="1409" y="859" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="end" font-size="22" fill="#6744AA">Viewer API  /  Bearer</text>
+<text x="1409" y="898" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="end" font-size="21" fill="#6744AA">HTTPS  /  TCP 9443</text>
+<text x="1584" y="856" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="middle" font-size="20" fill="#6744AA">DB側で対象を制限</text>
+<text x="1584" y="896" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="middle" font-size="19" fill="#6744AA">許可した結果を返す</text>
+<rect x="40" y="951" width="1760" height="204" rx="20" fill="#F7F5FD" stroke="#DCD6F0" stroke-width="2"/>
+<rect x="74" y="987" width="58" height="58" rx="13" fill="#E9E2F8" stroke="none" stroke-width="2"/>
+<rect x="84" y="999" width="38" height="27" rx="3" fill="none" stroke="#6744AA" stroke-width="2.6"/>
+<path d="M103 1027v6m-9 0h18M92 1018l7 -7 6 3 9 -8" stroke="#6744AA" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="150" y="1009" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="26" fill="#112B44">管理・閲覧用 Mac</text>
+<text x="150" y="1043" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" font-size="23" fill="#50667B">192.0.2.1</text>
+<text x="76" y="1103" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">アカウント管理はDBの sudo で実施</text>
+<path d="M511 983L511 1122" stroke="#D4CCE8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="555" y="989" width="58" height="58" rx="13" fill="#00776D" stroke="none" stroke-width="2"/>
+<path d="M584 998l16 6v13q0 12 -16 21q-16 -9 -16 -21v-13Z M575 1017l6 6 12 -12" stroke="#FFFFFF" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="632" y="1011" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" font-size="29" fill="#112B44">OpenSCAP Viewer</text>
+<text x="632" y="1045" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="20" fill="#50667B">ユーザーID・パスワードでログイン</text>
+<text x="555" y="1103" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="22" fill="#203C54">合格率・不合格一覧・履歴比較・CSV出力</text>
+<path d="M1111 983L1111 1122" stroke="#D4CCE8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="1150" y="1007" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" text-anchor="start" font-size="24" fill="#6744AA">Admin は担当先、Super Admin は全体</text>
+<text x="1150" y="1053" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="22" fill="#112B44">admin01 → target01　／　admin02 → target02</text>
+<text x="1150" y="1101" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="21" fill="#203C54">soc01 → 両方を閲覧・CSV出力</text>
+<text x="48" y="1196" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="400" text-anchor="start" font-size="18" fill="#50667B">Viewerは各対象の直近30回を取得。セッションは15分間有効。閲覧用の通信は管理Macからのみ許可。</text>
+<text x="1790" y="1196" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="end" font-size="19" fill="#50667B">OpenSCAP   /   RHEL 9.9</text>
+</svg>

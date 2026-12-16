@@ -1,0 +1,338 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; form-action 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>OpenSCAP Viewer</title>
+<style>
+:root{--ink:#172c40;--muted:#607489;--bg:#f2f5f8;--edge:#dce4eb;--teal:#00756b;--soft:#e2f5ef;--red:#bd4145;--pass:#128674;--amber:#b76b17;--mono:'SF Mono',Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;gap:7px;justify-content:center;background:none;border:0;padding:0;white-space:nowrap;font-weight:550}
+svg{flex:none;vertical-align:middle}
+button:disabled{opacity:.55;cursor:default}
+button:hover{color:var(--teal)}
+:focus-visible{outline:3px solid #58bdb2;outline-offset:2px}
+.flex{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.between{justify-content:space-between}.col{display:flex;flex-direction:column}.muted,small{color:var(--muted)}small{font-size:12px}
+#top{height:64px;padding:0 3.1%;gap:22px;background:white;border-bottom:1px solid var(--edge);position:sticky;z-index:4;top:0}
+.logo{background:#00786c;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:white}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:730;margin-right:8px}
+nav{height:100%;display:flex;gap:17px}
+nav button{border-bottom:3px solid transparent;padding:3px 6px 0;color:var(--muted);font-size:14px}nav button.on{border-color:var(--teal);color:var(--teal);font-weight:700}
+.cta,.light{padding:8px 14px;border-radius:8px;font-size:13px;min-height:36px}
+.cta{background:var(--teal);color:white}.cta:hover{background:#005f58;color:white}
+.light{background:white;border:1px solid #d2dce5}.light:hover{border-color:#90b7b1;background:#f5fcfa}
+#stamp{font-size:12px;text-align:right;color:var(--muted);line-height:1.55}.source{font-weight:600;color:#3f596a;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+#main,#notice{width:93.8%;margin:0 auto;max-width:1600px}
+#main{padding-bottom:26px}
+h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.01em;font-weight:700}h2{font-size:17px}h3{font-size:14px}
+.intro{padding:21px 0 15px;gap:8px}.intro small{display:block;margin-top:3px;font-size:13px}
+.pill{padding:4px 9px;font-size:12px;border:1px solid var(--edge);border-radius:6px;background:white;color:#526477}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-bottom:20px}
+.panel,.host{background:white;border:1px solid var(--edge);border-radius:14px;box-shadow:0 2px 4px #203d5310}
+.host{position:relative;text-align:left;display:block;white-space:normal;padding:16px 20px;min-width:0}
+.host:hover{border-color:#68aba5;color:var(--ink)}
+.host.sel{background:#fbfffe;border-color:#0f8a7e;box-shadow:inset 0 0 0 1px #0f8a7e}
+.host-name{font-weight:670;font-size:17px;letter-spacing:-.3px}
+.host-head{gap:8px}.host-head small{font-weight:450}
+.age{font-size:12px;color:#587080;margin-left:auto;font-weight:450}
+.statusdot{height:7px;width:7px;display:inline-block;background:var(--pass);border-radius:50%;margin-right:5px}
+.late{background:#fff2d9;color:#945708;border-radius:6px;font-size:12px;padding:2px 7px}
+.chart{margin:14px 0 0;gap:20px}
+.ring{position:relative;width:84px;height:84px;display:grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring div{text-align:center;line-height:1.14}
+.ring b{letter-spacing:-.8px;font-size:20px}.ring small{font-size:10px;display:block;margin-top:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}
+.metrics section{padding-left:15px;border-left:1px solid #e4ebf0}
+.metrics span{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.metrics b{display:block;font-weight:635;font-size:27px;line-height:1.3;letter-spacing:-.7px}
+.red{color:var(--red)}.green{color:var(--teal)}.amber{color:var(--amber)}
+.note{font-weight:400;font-size:11px;color:var(--muted);margin:6px 0 0 15px}
+.host-blank{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:150px;justify-content:center}
+.panel{overflow:hidden}.head{padding:16px 19px 12px}.head .light{min-height:32px;padding:6px 11px;font-size:12px}
+#tools{padding:0 18px 14px;gap:10px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:7px;padding:0 10px;height:35px;border:1px solid #d2dce4;border-radius:8px;color:var(--muted);min-width:165px;flex:1;max-width:380px}
+.search:focus-within{border-color:var(--teal)}input{border:0;outline:0!important;width:100%;background:none;font-size:13px;color:var(--ink)}
+select{border:1px solid #d2dce4;background:white;border-radius:8px;font-size:12px;height:35px;padding:0 8px}
+.seg{gap:3px;display:flex;background:#edf1f5;padding:3px;border-radius:9px}
+.seg button{padding:5px 10px;color:#526779;font-size:12px;border-radius:6px}.seg .on{color:#18384a;background:white;box-shadow:0 1px 3px #16334922}
+.seg .on[data-mode=fail]{color:var(--red)}.seg .on[data-mode=pass]{color:var(--teal)}
+.count{font-size:11px;opacity:.95}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+th{font-weight:600;font-size:12px;color:#52687b;background:#f7f9fb;border-block:1px solid #e0e7ed;padding:9px 11px}
+td{padding:11px;font-size:13px;vertical-align:middle;border-bottom:1px solid #e6ebf0}
+td:first-child,th:first-child{padding-left:20px}tr:last-child td{border-bottom:0}
+tbody tr[data-index]{cursor:pointer}tbody tr[data-index]:hover{background:#f1faf8}
+.rule-title{font-size:14px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.key{font:11px var(--mono);color:#60778a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:6px;font-weight:600;font-size:12px;background:#ecf0f4;color:var(--muted);padding:3px 8px}
+.badge.fail{background:#ffebea;color:#ad323c}.badge.pass{background:#dcf4eb;color:var(--teal)}
+.badge.unknown,.badge.error,.badge.notchecked{color:#975610;background:#fff1d9}
+.sev{font-size:12px;display:inline-flex;align-items:center;gap:7px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:13px}
+.bars i{background:#dae0e7;border-radius:1.5px;width:4px}
+td svg{color:#8296a6}.empty{text-align:center;color:var(--muted);padding:52px 20px}
+.pager{font-size:12px;color:var(--muted);padding:12px 20px;border-top:1px solid var(--edge)}
+.pager button{border:1px solid var(--edge);border-radius:6px;padding:4px 10px}
+#drawer:empty{display:none}#drawer{position:fixed;inset:0;z-index:10;display:flex;justify-content:flex-end;background:#0d223f42}
+aside{background:white;box-shadow:-6px 0 22px #102d4420;padding:24px 26px;overflow:auto;width:min(495px,54%);overflow-wrap:anywhere}
+aside h2{font-size:20px;line-height:1.4;margin:20px 0 9px}aside h3{margin:24px 0 6px}
+aside code{font:12px/1.65 var(--mono);user-select:all;color:#536c80}
+aside .flex{gap:8px}
+.detail{font-size:13px;display:grid;grid-template-columns:115px 1fr;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid #ebeff2}
+.detail>span:first-child{color:var(--muted)}
+.close{font-size:20px;background:#f0f3f6;border-radius:50%;width:31px;height:31px}
+#notice:not(:empty){font-size:13px;background:#fff4de;color:#83501a;border-radius:10px;padding:12px 16px;margin-top:18px}
+.caption{font-size:12px;color:var(--muted);padding:12px 0 0}
+@media(max-width:1100px){.host{padding:14px}.chart{gap:12px}.metrics section{padding-left:10px}.metrics b{font-size:24px}.host-head small.ip{display:none}.seg button{padding:5px 7px}.head{padding:12px 15px}.ring{zoom:.9}#top{gap:14px}#tools{gap:7px}}
+[hidden]{display:none!important}
+#gate{min-height:100vh;display:grid;place-items:center;padding:36px;background:radial-gradient(ellipse at 50% 25%,#e5f2f1,transparent 70%),#f2f5f8}
+#login{width:404px;max-width:100%;background:white;border:1px solid var(--edge);border-radius:20px;padding:36px 38px 30px;box-shadow:0 16px 48px #1737400b,0 2px 4px #17374008}
+#login .logo{width:44px;height:44px;border-radius:13px}
+#login h1{letter-spacing:-.8px;font-size:23px}
+#login p{margin:17px 0 26px;color:var(--muted);font-size:13px}
+#login label{display:block;margin-top:18px;font-weight:600;font-size:13px}
+#login input{display:block;margin-top:7px;padding:11px 12px;border:1px solid #bdccd7;border-radius:8px;font-size:15px;font-weight:400}
+#login input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #008b761c}
+#login .cta{margin-top:24px;width:100%;height:44px;font-size:15px}
+#login small{display:block;margin-top:18px;text-align:center}
+#feedback:not(:empty){color:#a5323a;font-size:13px;margin-top:14px}
+#account{font-size:13px;max-width:155px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:650}
+#identity{border-left:1px solid var(--edge);padding-left:18px}
+#role{font-size:12px;color:var(--teal);font-weight:550}
+.summary:has(>.host:only-child){grid-template-columns:1fr}
+.host:only-child .chart{gap:36px}
+@media(max-width:1120px){#stamp{display:none}#top{gap:12px}#identity{padding-left:10px}#account{max-width:105px}}
+</style></head><body>
+<section id="gate">
+<form id="login" autocomplete="off">
+<div class="flex"><div class="logo" id="mark"></div><h1>OpenSCAP Viewer</h1></div>
+<p>監査結果を確認するにはログインしてください。</p>
+<label>ユーザーID<input id="uid" type="text" required maxlength="32" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+<label>パスワード<input id="password" type="password" required autocomplete="off"></label>
+<div role="alert" id="feedback"></div>
+<button class="cta" type="submit" id="signin">ログイン</button>
+<small>ログインから15分後に自動でログアウトします。</small>
+</form>
+</section>
+<div id="dashboard" hidden>
+<header class="flex" id="top"><div class="brand flex"><div class="logo" id="logo"></div>OpenSCAP</div>
+<nav><button id="auditTab">監査結果</button><button id="historyTab">検査履歴</button></nav>
+<div class="grow"></div><div id="stamp"></div><button class="cta" id="refresh">DBから更新</button>
+<div id="identity"><div id="account"></div><div id="role"></div></div><button class="light" id="signout">ログアウト</button></header>
+<div id="notice"></div><main id="main"></main><div id="drawer"></div></div>
+<script>
+const $=id=>document.getElementById(id),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+shield:'M12 2 3.5 5.5v6C3.5 17 8 20 12 22c4-2 8.5-5 8.5-10.5v-6Z M8 12l2.6 2.6 5.8-6',
+db:'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 6v12c0 4 16 4 16 0V6 M4 12c0 4 16 4 16 0',
+refresh:'M20 11a8 8 0 0 0-13-5L4 9m0-5v5h5M4 13a8 8 0 0 0 13 5l3-3m0 5v-5h-5',
+server:'M4 3.5h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM4 13.5h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM7 7h1M7 17h1',
+search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+down:'M12 3v12M7 10l5 5 5-5M4 15v5h16v-5',
+next:'M9 5l7 7-7 7',close:'M6 6l12 12M6 18 18 6'
+}
+function icon(n,size=17){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'}
+$('logo').innerHTML=icon('shield',24)
+$('refresh').innerHTML=icon('refresh')+'DBから更新'
+let hosts=[],ips=[]
+const results={pass:'合格',fail:'不合格',error:'エラー',unknown:'不明',notchecked:'未検査',notapplicable:'対象外',notselected:'未選択',informational:'情報',fixed:'修正済み'}
+const severity={high:'高',medium:'中',low:'低',unknown:'未指定'},levels=['high','medium','low','unknown']
+const prof=p=>p==='xccdf_org.ssgproject.content_profile_cis_server_l1'?'CIS RHEL 9  ·  Level 1 Server':(p||'').replace('xccdf_org.ssgproject.content_profile_','')
+function date(s,short=false){if(!s)return '—';const d=new Date(new Date(s).getTime()+9*3600000);if(isNaN(d))return '—';return d.toISOString().slice(short?5:0,short?16:19).replace(/-/g,'/').replace('T',' ')}
+function format(n){return n.toLocaleString('ja-JP')}
+let data=null,view='audit',host='',runId='',mode='fail',level='',search='',page=0,sort='severity',ascending=true,rows=[],matched=[],scans=[],byHost={},selected=[],historyRows=[],historyHost='',changeOnly=false
+const pageSize=40
+function stats(s){
+ const m={pass:0,fail:0,err:0,total:s.rules.length}
+ for(const [,r] of s.rules){if(r==='pass'||r==='fail')m[r]++;else if(['unknown','error','notchecked'].includes(r))m.err++}
+ m.high=s.rules.filter(([rule,v])=>v==='fail'&&data.metadata[s.policy_sha256]?.[rule]?.[1]==='high').length; m.na=s.rules.filter(a=>a[1]==='notapplicable').length; m.omit=s.rules.filter(a=>a[1]==='notselected').length
+ m.rate=m.pass+m.fail?Math.round(1000*m.pass/(m.pass+m.fail))/10:null
+ return m
+}
+function mark(r){return '<span class="badge '+(Object.hasOwn(results,r)?r:'other')+'">'+e(Object.hasOwn(results,r)?results[r]:r)+'</span>'}
+function sev(v){const i=levels.indexOf(v);return '<span class="sev"><span class="bars">'+[0,1,2].map(j=>'<i style="height:'+(6+4*j)+'px;'+(j<3-i?'background:'+['#cd5351','#dd9436','#5788ae'][i]:'')+'"></i>').join('')+'</span>'+e(severity[v]||'未指定')+'</span>'}
+function ring(rate){
+ let n=rate??0
+ return '<div class="ring" title="合格数 ÷（合格数＋不合格数）"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="37" fill="none" stroke="#e6edf1" stroke-width="7"/><circle cx="42" cy="42" r="37" fill="none" stroke="#108779" stroke-width="7" pathLength="100" stroke-dasharray="'+n+' 100" stroke-linecap="round"/></svg><div><b>'+(rate==null?'—':n+'<span style="font-size:12px">%</span>')+'</b><small>合格率</small></div></div>'
+}
+function previous(s){const a=byHost[s.node],i=a.indexOf(s),p=a[i+1];return p&&p.profile===s.profile&&p.policy_sha256===s.policy_sha256?p:null}
+function hostCard(h,i){
+ const s=byHost[h].find(x=>x.run===runId)||byHost[h][0]
+ if(!s)return '<div class="host host-blank"><h2>'+h+'</h2><small>検査結果が届いていません</small></div>'
+ const a=s.stats,p=previous(s),d=p?a.fail-p.stats.fail:0,late=Date.now()-Date.parse(s.finished)>26*3600*1000,steady=p?('前回比 '+(d>0?'+':'')+d+' 件'):'重要度「高」の不合格 '+a.high+' 件'
+ const isOld=runId===s.run&&s!==byHost[h][0]
+ return '<button class="host '+(host===h?'sel':'')+'" data-host="'+h+'"><div class="flex host-head"><span class="green">'+icon('server',19)+'</span><span class="host-name">'+h+'</span><small class="ip">'+ips[i]+'</small><span class="age">'+(isOld?'<span class="late">履歴</span> ':late?'<span class="late">26時間超</span> ':'<span class="statusdot"></span>')+date(s.finished,true)+'</span></div>'+
+ '<div class="flex chart">'+ring(a.rate)+'<div class="grow"><div class="metrics"><section><span>合格</span><b class="green">'+a.pass+'</b></section><section><span>不合格</span><b class="red">'+a.fail+'</b></section><section><span>エラー・未判定</span><b class="'+(a.err?'amber':'')+'">'+a.err+'</b></section></div><div class="note">対象外 '+a.na+'　未選択 '+format(a.omit)+'　・　'+(p?'不合格の':'')+steady+'</div></div></div></button>'
+}
+function getRows(){
+ rows=[]
+ for(const s of selected){
+  let p=previous(s),before=new Map(p?.rules||[]),m=data.metadata[s.policy_sha256]||{}
+  for (const [rule,result] of s.rules){
+   let [title,sev,ref]=m[rule]||['','unknown','']
+   if(!levels.includes(sev))sev='unknown'
+   let id=rule.replace(/^xccdf_org\.ssgproject\.content_rule_/,'')
+   let prev=before.get(rule)||''
+   rows.push({s,rule,id,result,sev,ref,prev,title:title||id.replaceAll('_',' '),changed:!!prev&&prev!==result})
+  }
+ }
+}
+function render(){
+ $('drawer').innerHTML=''
+ document.body.style.overflow=''
+ $('auditTab').classList.toggle('on',view==='audit')
+ $('historyTab').classList.toggle('on',view==='history')
+ $('stamp').innerHTML='<div class="source">'+icon('db',14)+' scap-db</div>'+(data?'取得 '+date(data.asof,true)+' JST':'未取得')
+ if(!data||!scans.length){$('main').innerHTML='<div class="panel empty" style="margin-top:48px"><h2>検査結果がありません</h2><p>右上の「DBから更新」で中央DBから取得できます。</p></div>';return}
+ if(view==='history'){historyPage();return}
+ if(!scans.some(s=>s.run===runId))runId=''
+ selected=runId?scans.filter(s=>s.run===runId):hosts.filter(n=>!host||n===host).map(h=>byHost[h][0]).filter(Boolean)
+ getRows()
+ const profiles=Array.from(new Set(selected.map(s=>prof(s.profile)))).join('、')
+ const canCompare=selected.some(s=>previous(s))
+ if(!canCompare)changeOnly=false
+ const active=runId?'<button class="light" id="back">最新に戻る</button>':'<span class="pill">最新の検査　'+selected.length+' 台</span>'
+ $('main').innerHTML='<div class="flex between intro"><div><h1>監査結果</h1><small>'+e(profiles)+'　/　検査終了日時は日本時間</small></div>'+active+'</div><div class="summary">'+hosts.map(hostCard).join('')+'</div>'+
+ '<section class="panel"><div class="flex head"><h2>ルール別の判定</h2><select id="hostPick" aria-label="検査対象"><option value="">全対象</option>'+hosts.map(h=>'<option value="'+h+'">'+h+'</option>').join('')+'</select><div class="grow"></div>'+(canCompare?'<button class="light" id="changes">'+(changeOnly?'✓ ':'')+'前回から変化</button>':'')+'<button class="light" id="csv">'+icon('down',15)+'CSV出力</button></div>'+
+ '<div class="flex" id="tools"><div class="seg" id="modes"></div><div class="grow"></div><select id="importance" aria-label="重要度"><option value="">重要度すべて</option>'+levels.map(l=>'<option value="'+l+'">'+severity[l]+'</option>').join('')+'</select><label class="search">'+icon('search')+'<input id="search" type="search" autocomplete="off" placeholder="ルール名・ID・CCEを検索" aria-label="ルールを検索"></label></div><div id="table"></div></section>'+
+ '<div class="caption">合格率 ＝ 合格 ÷（合格 ＋ 不合格）。エラー・未判定には error、unknown、notchecked を含みます。前回比は同じプロファイルとポリシーで比較します。</div>'
+ $('hostPick').value=host;$('hostPick').onchange=ev=>pickHost(ev.target.value)
+ $('importance').value=level;$('importance').onchange=ev=>{level=ev.target.value;page=0;table()}
+ $('search').value=search;$('search').oninput=ev=>{search=ev.target.value;page=0;table()}
+ $('csv').onclick=saveCSV
+ if($('changes'))$('changes').onclick=()=>{changeOnly=!changeOnly;page=0;render()}
+ if($('back'))$('back').onclick=()=>pickHost('')
+ document.querySelectorAll('[data-host]').forEach(b=>b.onclick=()=>pickHost(host===b.dataset.host?'':b.dataset.host))
+ table()
+}
+function pickHost(h){host=h;runId='';page=0;render()}
+function matches(r,m){return m==='all'||r.result===m||m==='issues'&&['unknown','notchecked','error'].includes(r.result)}
+function table(){
+ let q=search.toLowerCase().trim()
+ let base=rows.filter(r=>(!level||r.sev===level)&&(!changeOnly||r.changed)&&(!q||[r.rule,r.title,r.ref,r.s.node,r.result].some(v=>v.toLowerCase().includes(q))))
+ $('modes').innerHTML=[['fail','不合格'],['issues','エラー・未判定'],['pass','合格'],['all','すべて']].map(([m,label])=>'<button data-mode="'+m+'" class="'+(m===mode?'on':'')+'">'+label+' <span class="count">'+format(base.filter(r=>matches(r,m)).length)+'</span></button>').join('')
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;page=0;table()})
+ matched=base.filter(r=>matches(r,mode))
+ function compare(a,b){return sort==='severity'?levels.indexOf(a.sev)-levels.indexOf(b.sev):sort==='node'?a.s.node.localeCompare(b.s.node):sort==='result'?a.result.localeCompare(b.result):a.title.localeCompare(b.title)}
+ matched.sort((a,b)=>compare(a,b)*(ascending?1:-1)||a.title.localeCompare(b.title)||a.s.node.localeCompare(b.s.node))
+ let start=page*pageSize,part=matched.slice(start,start+pageSize)
+ let cols=[['result','判定',109],['severity','重要度',90],['title','ルール',0],['node','対象サーバー',155],['','前回判定',108],['','',40]]
+ let html='<table><thead><tr>'+cols.map(([key,name,w])=>'<th '+(w?'style="width:'+w+'px"':'')+'>'+(key?'<button data-sort="'+key+'">'+name+(sort===key?ascending?' ↑':' ↓':'')+'</button>':name)+'</th>').join('')+'</tr></thead><tbody>'
+ for(let i=0;i<part.length;i++){
+   let r=part[i]
+   html+='<tr tabindex="0" data-index="'+(i+start)+'"><td>'+mark(r.result)+'</td><td>'+sev(r.sev)+'</td><td title="'+e(r.title)+'"><div class="rule-title">'+e(r.title)+'</div><div class="key">'+e(r.id)+'</div></td><td>'+e(r.s.node)+'</td><td>'+(r.prev?mark(r.prev):'<span class="muted">—</span>')+'</td><td>'+icon('next',16)+'</td></tr>'
+ }
+ if(!part.length)html+='<tr><td colspan="6" class="empty">この条件に該当するルールはありません。</td></tr>'
+ $('table').innerHTML=html+'</tbody></table><div class="flex pager"><span class="grow">'+(part.length?format(start+1)+' – '+format(start+part.length)+' / ':'')+format(matched.length)+' 件</span><button id="prev" '+(page===0?'disabled':'')+'>前へ</button><button id="next" '+(start+pageSize>=matched.length?'disabled':'')+'>次へ</button></div>'
+ document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{ascending=sort===b.dataset.sort?!ascending:true;sort=b.dataset.sort;page=0;table()})
+ $('prev').onclick=()=>{page--;table();toTable()}
+ $('next').onclick=()=>{page++;table();toTable()}
+ $('csv').disabled=!matched.length
+ wireRows(i=>details(matched[i]))
+}
+function toTable(){window.scrollTo(0,Math.max(0,document.querySelector('.panel').offsetTop-70))}
+function wireRows(f){document.querySelectorAll('tr[data-index]').forEach(tr=>{tr.onclick=()=>f(+tr.dataset.index);tr.onkeydown=ev=>{if(ev.key==='Enter')tr.click()}})}
+function line(label,v){return '<div class="detail"><span>'+label+'</span><span>'+v+'</span></div>'}
+function closeDetails(){$('drawer').innerHTML='';document.body.style.overflow=''}
+function details(r){
+ let s=r.s
+ let items='<div class="flex"><h2 style="margin:0">判定の詳細</h2><div class="grow"></div><button aria-label="閉じる" class="close" id="close">'+icon('close')+'</button></div>'+
+ '<h2>'+e(r.title)+'</h2><code>'+e(r.rule).replace('content_rule_','content_rule_<wbr>')+'</code><div class="flex" style="margin:16px 0">'+mark(r.result)+'　重要度 '+sev(r.sev)+'</div>'+
+ line('サーバー',e(s.node))+line('CCE',e(r.ref||'—'))+line('検査基準',e(prof(s.profile)))+line('検査終了',date(s.finished)+' JST')+line('DB受信',date(s.received)+' JST')+line('前回の判定',r.prev?mark(r.prev):'比較対象なし')+
+ '<h3>同じ基準での履歴</h3>'
+ for(let t of byHost[s.node].filter(x=>x.profile===s.profile&&x.policy_sha256===s.policy_sha256)){
+  let rule=t.rules.find(a=>a[0]===r.rule);if(rule)items+='<div class="flex between" style="padding:8px 0">'+date(t.finished)+(t.run===s.run?'　表示中':'')+mark(rule[1])+'</div>'
+ }
+ items+='<h3>監査記録</h3>'+line('実行ID','<code>'+e(s.run)+'</code>')+line('ポリシー<br>SHA-256','<code>'+e(s.policy_sha256).replace(/^(.{32})/,'$1<wbr>')+'</code>')+line('XML<br>SHA-256','<code>'+e(s.xml_sha256).replace(/^(.{32})/,'$1<wbr>')+'</code>')
+ $('drawer').innerHTML='<aside role="dialog" aria-label="判定の詳細">'+items+'</aside>'
+ $('close').onclick=closeDetails;$('close').focus();document.body.style.overflow='hidden'
+}
+$('drawer').onclick=ev=>{if(ev.target===$('drawer'))closeDetails()}
+window.onkeydown=ev=>{if(ev.key==='Escape')closeDetails()}
+function historyPage(){
+ historyRows=scans.filter(s=>!historyHost||s.node===historyHost).sort((a,b)=>b.finished.localeCompare(a.finished))
+ let out='<div class="flex between intro"><div><h1>検査履歴</h1><small>各サーバーの直近30回まで表示します。日時は日本時間です。</small></div></div><section class="panel"><div class="flex head"><h2>検査 '+historyRows.length+' 件</h2><select id="historyHost" aria-label="対象"><option value="">全対象</option>'+hosts.map(h=>'<option>'+h+'</option>').join('')+'</select><div class="grow"></div><button class="light" id="csv">'+icon('down',15)+'CSV出力</button></div><table><thead><tr><th style="width:189px">検査終了</th><th style="width:144px">サーバー</th><th>プロファイル</th><th style="width:85px">合格率</th><th style="width:66px">合格</th><th style="width:80px">不合格</th><th style="width:90px">前回比</th><th style="width:36px"></th></tr></thead><tbody>'
+ historyRows.forEach((s,i)=>{
+  let a=s.stats,p=previous(s),d=p?a.fail-p.stats.fail:0
+  out+='<tr data-index="'+i+'" tabindex="0"><td>'+date(s.finished)+'</td><td>'+e(s.node)+'</td><td>'+e(prof(s.profile))+'</td><td>'+(a.rate==null?'—':a.rate+'%')+'</td><td class="green">'+a.pass+'</td><td class="red">'+a.fail+'</td><td>'+(p?((d>0?'+':'')+d+' 件'):'—')+'</td><td>'+icon('next')+'</td></tr>'
+ })
+ $('main').innerHTML=out+'</tbody></table></section><div class="caption">行を選ぶと、その回の判定一覧を開きます。前回比は不合格件数の増減です。</div>'
+ $('historyHost').value=historyHost;$('historyHost').onchange=ev=>{historyHost=ev.target.value;historyPage()}
+ $('csv').onclick=saveCSV
+ wireRows(i=>{view='audit';host=historyRows[i].node;runId=historyRows[i].run;reset();render();window.scrollTo(0,0)})
+}
+function reset(){mode='fail';search='';level='';changeOnly=false;page=0}
+function setTab(t){view=t;host='';runId='';reset();render();window.scrollTo(0,0)}
+$('auditTab').onclick=()=>setTab('audit');$('historyTab').onclick=()=>setTab('history')
+$('refresh').onclick=()=>window.webkit.messageHandlers.action.postMessage('refresh')
+function saveCSV(){
+ if(!data||!scans.length)return
+ let out=[]
+ if(view==='history'){
+ out.push(['検査対象','終了日時 JST','受信日時 JST','プロファイル','合格','不合格','エラー・未判定','対象外','未選択','実行ID','ポリシー SHA-256'])
+ for(let s of historyRows)out.push([s.node,date(s.finished),date(s.received),s.profile,s.stats.pass,s.stats.fail,s.stats.err,s.stats.na,s.stats.omit,s.run,s.policy_sha256])
+ }else{
+ out.push(['検査対象','終了日時 JST','判定','重要度','ルール名','ルールID','CCE','前回判定','プロファイル','実行ID'])
+ for(let r of matched)out.push([r.s.node,date(r.s.finished),r.result,r.sev,r.title,r.rule,r.ref,r.prev,r.s.profile,r.s.run])
+ }
+ function quote(v){let s=String(v);if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+ const csv=out.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'
+ window.webkit.messageHandlers.action.postMessage({csv})
+}
+function decode(str){return str?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(str),c=>c.charCodeAt(0)))):null}
+$('mark').innerHTML=icon('shield',30)
+function busy(value){
+ $('signin').disabled=value
+ $('signin').textContent=value?'認証中…':'ログイン'
+ $('refresh').disabled=value
+ $('notice').textContent=value?'監査結果を取得しています…':''
+}
+window.setBusy=b=>busy(decode(b).busy)
+$('login').onsubmit=ev=>{
+ ev.preventDefault()
+ if($('signin').disabled)return
+ const user=$('uid').value.trim(),password=$('password').value
+ $('password').value=''
+ $('feedback').textContent=''
+ busy(true)
+ window.webkit.messageHandlers.action.postMessage({user,password})
+}
+$('signout').onclick=()=>window.webkit.messageHandlers.action.postMessage('logout')
+window.authError=b=>{
+ const status=decode(b).status
+ busy(false)
+ $('feedback').textContent=status===429?'試行回数が上限に達しました。5分後に再度お試しください。':
+ [400,401,403].includes(status)?'ユーザーIDまたはパスワードを確認してください。':'中央DBに接続できません。ネットワークと証明書を確認してください。'
+ $('password').value=''
+ $('password').focus()
+}
+window.lockViewer=b=>{
+ $('dashboard').hidden=true
+ closeDetails()
+ data=null;hosts=[];ips=[];rows=[];matched=[];scans=[];byHost={};selected=[];historyRows=[]
+ view='audit';host='';runId='';historyHost='';sort='severity';ascending=true;reset()
+ for(const id of ['main','notice','account','role','stamp'])$(id).replaceChildren()
+ busy(false)
+ $('login').reset()
+ $('gate').hidden=false
+ $('feedback').textContent=b?decode(b).message:''
+ window.scrollTo(0,0)
+ $('uid').focus()
+}
+window.loadSession=b=>{
+ try{
+  const {user,role,audit}=decode(b)
+  data=audit;hosts=Object.keys(data.inventory);ips=Object.values(data.inventory)
+  if(hosts.some(h=>!/^scap-[a-z0-9-]+$/.test(h))||ips.some(ip=>!/^[0-9.]+$/.test(ip)))throw Error()
+  scans=data.scans;byHost={}
+  for(const s of scans)s.stats=stats(s)
+  for(const h of hosts)byHost[h]=scans.filter(s=>s.node===h).sort((a,b)=>a.position-b.position)
+  $('account').textContent=user
+  $('role').textContent=role==='super_admin'?'Super Admin':'Admin'
+  $('login').reset()
+  busy(false);page=0;render()
+  $('gate').hidden=true;$('dashboard').hidden=false
+ }catch(err){window.lockViewer();window.webkit.messageHandlers.action.postMessage('logout')}
+}
+window.lockViewer()
+</script></body></html>

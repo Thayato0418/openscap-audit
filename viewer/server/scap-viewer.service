@@ -1,0 +1,26 @@
+[Unit]
+Description=OpenSCAP Viewer authenticated read-only API
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=scapview
+Group=scapview
+ExecStart=/usr/bin/python3 -I -B -u /usr/local/lib/scapviewer/api.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+CapabilityBoundingSet=
+LimitCORE=0
+InaccessiblePaths=/etc/scaplab
+MemoryMax=768M
+[Install]
+WantedBy=multi-user.target

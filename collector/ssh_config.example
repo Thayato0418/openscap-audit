@@ -1,0 +1,16 @@
+Host scap-target01
+    HostName 192.0.2.131
+
+Host scap-target02
+    HostName 192.0.2.132
+
+Host scap-relay
+    HostName 192.0.2.133
+
+Host scap-db
+    HostName 192.0.2.134
+
+Host scap-target01 scap-target02 scap-relay scap-db
+    User scapadmin
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes

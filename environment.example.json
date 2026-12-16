@@ -1,0 +1,12 @@
+{
+  "scap-target01": "192.0.2.131",
+  "scap-target02": "192.0.2.132",
+  "scap-relay": "192.0.2.133",
+  "scap-db": "192.0.2.134",
+  "viewer_source": "192.0.2.1",
+  "domain": "lab.test",
+  "db_interface": "ens160",
+  "ssh_user": "scapadmin",
+  "ssh_identity": "~/.ssh/id_ed25519",
+  "policy_sha256": ""
+}
