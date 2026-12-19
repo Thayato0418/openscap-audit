@@ -8,7 +8,8 @@ RHEL 9の検査対象2台でCIS Level 1 Serverの設定監査を行い、署名�
 
 | 目的 | 参照先 |
 |---|---|
-| 別環境のCodexにVM作成から依頼する | [コピーして使える依頼文](docs/OpenSCAP-Codex-prompt.md) |
+| Oracle Linux 9の子VM 3台をCodex CLIで構築する | [第1フェーズの構築指示書（UTM・KVM・cronの実機試験）](docs/OpenSCAP-Phase1-OracleLinux9.md) |
+| RHEL 9の4台構成を別環境のCodexに依頼する | [コピーして使える依頼文](docs/OpenSCAP-Codex-prompt.md) |
 | 構築前に環境設定・設計・受入試験を確認する | [詳細設計・構築指示書](docs/OpenSCAP-Codex-build.md) |
 | 既存のRHEL 9 VMで手動構築する | [収集手順](collector/README.md) と下記の環境設定 |
 | Viewerの権限や運用を確認する | [Viewer運用手順](docs/OpenSCAP-Viewer-guide.md) |
