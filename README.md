@@ -1,14 +1,34 @@
 # OpenSCAP Audit
 
-RHEL 9の検査対象2台でCIS Level 1 Serverの設定監査を行い、署名付きの暗号文を中継し、中央DBに検査履歴を蓄積する検証用システムです。MacのViewerで担当範囲の検索、履歴比較、CSV出力ができます。
+Mac mini M4のUTMで親VM `scap-host` を起動し、親VM内のCodex CLIに指示して、KVM上にOracle Linux 9の子VMを3台構築した検証環境です。
+
+![Mac miniのUTM上にある親VMでCodex CLIとKVMを使用し、監査対象から中継を経て中央DBへ結果を集約](docs/OpenSCAP-UTM.png)
+
+[構成図を拡大](docs/OpenSCAP-UTM.png) ・ [SVG](docs/OpenSCAP-UTM.svg) ・ [draw.ioで編集](docs/OpenSCAP-UTM.drawio) ・ [Codex CLIへの構築指示書](docs/OpenSCAP-Phase1-OracleLinux9.md)
+
+## 第1フェーズの構成
+
+| 役割 | ホスト | 処理 |
+|---|---|---|
+| 構築管理 | scap-host | MacからSSHで接続。Codex CLIに構築を指示し、virt-installとcloud-initで子VMを展開 |
+| 監査対象 | scap-target01 | cronでポリシーをGETし、SHA-256を照合。OpenSCAPの結果を暗号化・署名してPUT |
+| 収集 | scap-relay | ポリシーを配布。結果を復号せず5分ごとにDBへ転送し、保存確認後に削除 |
+| 中央DB | scap-db | 署名の検証後に復号し、XMLとルール別結果をSQLiteに保存。実行UUIDで重複を防止 |
+
+**検証時の設定**　導入したOL9用コンテンツにCIS Level 1 Serverがなかったため、`standard` を使って10分間隔で収集経路を確認しました。日次のCIS監査は未実施です。定期実行は各子VMのcronとsystemdが担うため、Codex CLIの起動を維持する必要はありません。
+
+図のIPは文書用の例です。新規構築では既存経路と重ならない専用NATを選び、DHCP予約で固定します。第1フェーズの収録内容は構成図と構築指示書です。UTM環境の構築スクリプト一式はこのリポジトリに含まれていません。
+
+## 参考構成　RHEL 9の4台とMac用Viewer
+
+以下は監査対象2台とViewerを含む従来版です。上記のOracle Linux 9の検証環境とは対象範囲が異なります。
 
 ![RHEL 9の監査構成例](docs/OpenSCAP-architecture.png)
 
-## どこから始めるか
+### RHEL 9版の手順
 
 | 目的 | 参照先 |
 |---|---|
-| Oracle Linux 9の子VM 3台をCodex CLIで構築する | [第1フェーズの構築指示書（UTM・KVM・cronの実機試験）](docs/OpenSCAP-Phase1-OracleLinux9.md) |
 | RHEL 9の4台構成を別環境のCodexに依頼する | [コピーして使える依頼文](docs/OpenSCAP-Codex-prompt.md) |
 | 構築前に環境設定・設計・受入試験を確認する | [詳細設計・構築指示書](docs/OpenSCAP-Codex-build.md) |
 | 既存のRHEL 9 VMで手動構築する | [収集手順](collector/README.md) と下記の環境設定 |
@@ -17,7 +37,7 @@ RHEL 9の検査対象2台でCIS Level 1 Serverの設定監査を行い、署名�
 
 このリポジトリには検証用の収集処理、閲覧API、Macアプリのソース、テスト、手順書が入っています。構築指示書には仮想基盤による自動化や追加の受入条件も含みます。実際のVM作成コードは基盤ごとに用意してください。
 
-## 構成
+### RHEL 9版の構成
 
 | ホスト | 役割 |
 |---|---|
